@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="YarnCraft app icon">
+  <defs>
+    <!-- Warm Terracotta Haute-Atelier Base -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CC6C4A"/>
+      <stop offset="52%" stop-color="#B85A3A"/>
+      <stop offset="100%" stop-color="#8C3C22"/>
+    </linearGradient>
+
+    <!-- Soft Warm Studio Glow -->
+    <radialGradient id="studio-glow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#FFF4E4" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#FFF4E4" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#231E1A" stop-opacity="0.16"/>
+    </radialGradient>
+
+    <!-- Yarn Ball Sculptural Warm Linen Gradient -->
+    <radialGradient id="yarn-sphere" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="52%" stop-color="#F6EFE3"/>
+      <stop offset="85%" stop-color="#E5D5BE"/>
+      <stop offset="100%" stop-color="#CFAF90"/>
+    </radialGradient>
+
+    <!-- Eucalyptus Sage Finial Gradient -->
+    <radialGradient id="sage-bead" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#85B390"/>
+      <stop offset="55%" stop-color="#4A6B52"/>
+      <stop offset="100%" stop-color="#2F4A36"/>
+    </radialGradient>
+
+    <!-- Warm Ochre Gold Accent -->
+    <linearGradient id="ochre-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D38E"/>
+      <stop offset="55%" stop-color="#D7A149"/>
+      <stop offset="100%" stop-color="#A87424"/>
+    </linearGradient>
+
+    <!-- Dark Espresso Wood Shaft -->
+    <linearGradient id="wood-shaft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E352D"/>
+      <stop offset="50%" stop-color="#231E1A"/>
+      <stop offset="100%" stop-color="#14110F"/>
+    </linearGradient>
+
+    <!-- Drop Shadow -->
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#23120A" flood-opacity="0.34"/>
+    </filter>
+    <filter id="tool-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#23120A" flood-opacity="0.28"/>
+    </filter>
+
+    <!-- Clip inside yarn ball for clean strand wraps -->
+    <clipPath id="yarn-clip">
+      <circle cx="256" cy="296" r="126"/>
+    </clipPath>
+  </defs>
+
+  <!-- Squircle Container -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg-grad)"/>
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#studio-glow)"/>
+
+  <!-- Subtle Atelier Stitched Inner Frame -->
+  <rect x="26" y="26" width="460" height="460" rx="94" fill="none" stroke="#F6F1E9" stroke-opacity="0.24" stroke-width="2.5" stroke-dasharray="10 10"/>
+  <rect x="16" y="16" width="480" height="480" rx="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Subtle Geometric Knit Grid Watermark Behind Emblem -->
+  <g stroke="#FDFBF7" stroke-opacity="0.07" stroke-width="2" fill="none">
+    <path d="M96 156 L128 198 L160 156 M160 156 L192 198 L224 156 M288 156 L320 198 L352 156 M352 156 L384 198 L416 156"/>
+    <path d="M96 372 L128 414 L160 372 M352 372 L384 414 L416 372"/>
+  </g>
+
+  <!-- Trailing Artisanal Yarn Tail (Curving softly at bottom-right) -->
+  <path d="M342 384 C378 402, 412 396, 434 374 C448 360, 444 340, 428 338"
+        fill="none" stroke="#F6EFE3" stroke-width="11" stroke-linecap="round" filter="url(#tool-shadow)"/>
+  <path d="M342 384 C378 402, 412 396, 434 374 C448 360, 444 340, 428 338"
+        fill="none" stroke="#B85A3A" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/>
+
+  <!-- Crossed Knitting Needle (Back-Left to Bottom-Right) & Crochet Hook (Back-Right to Bottom-Left) -->
+  <!-- Forming a crisp V-stitch crown above the yarn ball -->
+  <g filter="url(#tool-shadow)">
+    <!-- Knitting Needle Shaft (Upper-Left to Center-Right, passing behind yarn ball) -->
+    <line x1="112" y1="116" x2="386" y2="390" stroke="url(#wood-shaft)" stroke-width="17" stroke-linecap="round"/>
+    <line x1="116" y1="112" x2="382" y2="378" stroke="#66584B" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Tapered Needle Tip Bottom-Right -->
+    <path d="M380 384 L406 410" stroke="#231E1A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M396 400 L414 418" stroke="#F6F1E9" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <!-- Eucalyptus Sage Needle Finial Top-Left -->
+    <circle cx="102" cy="106" r="24" fill="url(#sage-bead)" stroke="#F6F1E9" stroke-width="3.5"/>
+    <circle cx="95" cy="98" r="6" fill="#FFFFFF" fill-opacity="0.45"/>
+
+    <!-- Crochet Hook Shaft (Upper-Right to Bottom-Left) -->
+    <line x1="398" y1="118" x2="126" y2="390" stroke="url(#wood-shaft)" stroke-width="17" stroke-linecap="round"/>
+    <line x1="394" y1="114" x2="122" y2="386" stroke="#66584B" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Ergonomic Eucalyptus Sage Collar on Crochet Hook -->
+    <line x1="176" y1="340" x2="134" y2="382" stroke="#4A6B52" stroke-width="21" stroke-linecap="round"/>
+    <line x1="172" y1="336" x2="136" y2="372" stroke="#85B390" stroke-opacity="0.48" stroke-width="4" stroke-linecap="round"/>
+    <!-- Sculpted Golden-Ochre Crochet Hook Head Top-Right -->
+    <path d="M390 126 L414 102 C426 90, 422 72, 405 70 C391 68, 378 79, 381 93 C383 102, 391 103, 396 98"
+          fill="none" stroke="url(#ochre-gold)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M390 126 L414 102 C425 91, 421 75, 406 72"
+          fill="none" stroke="#FFF6DF" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crown V-Stitch Crest Nested Between the Crossed Tools -->
+  <g filter="url(#tool-shadow)">
+    <!-- Left & Right Knit V-Loops forming a Nordic Atelier Crown -->
+    <path d="M214 94 C224 126, 238 152, 256 172 C274 152, 288 126, 298 94"
+          fill="none" stroke="#F6F1E9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M234 88 C242 114, 249 132, 256 144 C263 132, 270 114, 278 88"
+          fill="none" stroke="url(#ochre-gold)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Top Stitch Diamond Jewel -->
+    <path d="M256 58 L266 72 L256 86 L246 72 Z" fill="#F6F1E9"/>
+  </g>
+
+  <!-- Central Intertwined Merino Yarn Ball -->
+  <g filter="url(#soft-shadow)">
+    <!-- Outer Base Sphere -->
+    <circle cx="256" cy="296" r="126" fill="url(#yarn-sphere)"/>
+
+    <!-- Clipped Intertwined Yarn Strand Bundles -->
+    <g clip-path="url(#yarn-clip)" fill="none" stroke-linecap="round">
+      <!-- Bundle A: Diagonal Sweeping Strands (Bottom-Left to Top-Right) -->
+      <path d="M126 322 C178 264, 266 218, 378 214" stroke="#B85A3A" stroke-width="11" stroke-opacity="0.88"/>
+      <path d="M138 354 C194 294, 280 250, 392 246" stroke="#C96D4B" stroke-width="10" stroke-opacity="0.72"/>
+      <path d="M158 386 C214 328, 296 284, 398 280" stroke="#9B4628" stroke-width="10" stroke-opacity="0.78"/>
+      <path d="M192 412 C248 362, 316 324, 398 318" stroke="#B85A3A" stroke-width="9" stroke-opacity="0.65"/>
+
+      <!-- Soft Cream Separation Highlights over Bundle A -->
+      <path d="M132 338 C186 279, 273 234, 386 230" stroke="#FFFDF9" stroke-width="5" stroke-opacity="0.82"/>
+      <path d="M148 370 C204 311, 288 267, 395 263" stroke="#FFFDF9" stroke-width="4.5" stroke-opacity="0.7"/>
+
+      <!-- Bundle B: Upper Sweeping Arcs (Left to Top-Right, intertwining) -->
+      <path d="M124 252 C174 202, 246 184, 326 196" stroke="#8C3C22" stroke-width="10" stroke-opacity="0.74"/>
+      <path d="M132 222 C184 176, 254 164, 320 176" stroke="#B85A3A" stroke-width="9" stroke-opacity="0.68"/>
+      <path d="M128 237 C179 189, 250 174, 323 186" stroke="#FFFDF9" stroke-width="4.5" stroke-opacity="0.8"/>
+
+      <!-- Bundle C: Bold Overlapping Cross-Band (Top-Left to Bottom-Right — Sculptural Twist!) -->
+      <!-- Background Linen Cushion to make Bundle C visually pass OVER Bundle A -->
+      <path d="M146 218 C206 236, 276 296, 336 392" stroke="#F6EFE3" stroke-width="62" stroke-opacity="0.98"/>
+      <path d="M152 204 C216 226, 288 288, 348 386" stroke="#B85A3A" stroke-width="11" stroke-opacity="0.92"/>
+      <path d="M136 226 C200 248, 272 310, 330 404" stroke="#9B4628" stroke-width="11" stroke-opacity="0.86"/>
+      <path d="M122 250 C184 274, 254 334, 308 422" stroke="#C96D4B" stroke-width="10" stroke-opacity="0.78"/>
+      <path d="M144 215 C208 237, 280 299, 339 395" stroke="#FFFDF9" stroke-width="5" stroke-opacity="0.88"/>
+      <path d="M129 238 C192 261, 263 322, 319 413" stroke="#FFFDF9" stroke-width="4.5" stroke-opacity="0.78"/>
+
+      <!-- Subtle Eucalyptus Sage Accent Thread Woven In -->
+      <path d="M168 186 C230 212, 300 274, 362 368" stroke="#4A6B52" stroke-width="6.5" stroke-opacity="0.82"/>
+
+      <!-- Inner Rim Shadow for Tactile 3D Depth -->
+      <circle cx="256" cy="296" r="126" stroke="#6E2E18" stroke-opacity="0.22" stroke-width="12"/>
+    </g>
+
+    <!-- Crisp Outer Edge Rim -->
+    <circle cx="256" cy="296" r="126" fill="none" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="4"/>
+  </g>
+</svg>

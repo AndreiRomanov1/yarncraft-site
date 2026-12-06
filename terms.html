@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use &amp; Support / Условия использования — YarnCraft (Soyka.dev)</title>
+  <meta name="description" content="Terms of Use and Support for YarnCraft (com.yarncraft.app) by Soyka.dev. Free knitting & crochet pattern studio, deterministic KnitGraph math, local JSON backup, and direct support.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen: #F6F1E9;
+      --surface: #FDFBF7;
+      --surface-2: #EFE8DC;
+      --border: #E2D8C8;
+      --border-strong: #CBBDA8;
+      --ink: #231E1A;
+      --ink-2: #5F564C;
+      --ink-3: #8D8175;
+      --terracotta: #B85A3A;
+      --terracotta-dark: #944428;
+      --terracotta-soft: rgba(184, 90, 58, 0.10);
+      --sage: #4A6B52;
+      --sage-soft: rgba(74, 107, 82, 0.11);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--linen);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(120,100,80,0.025) 0px, rgba(120,100,80,0.025) 1px, transparent 1px, transparent 8px),
+        repeating-linear-gradient(90deg, rgba(120,100,80,0.02) 0px, rgba(120,100,80,0.02) 1px, transparent 1px, transparent 8px);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: var(--font-serif); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 940px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 12px rgba(140,60,34,0.22); }
+    .brand-name { font-size: 24px; font-weight: 700; line-height: 1; }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-link { color: var(--terracotta); text-decoration: none; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-link:hover { color: var(--terracotta-dark); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface-2);
+      border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      font-family: inherit; font-weight: 700; font-size: 12.5px;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: 0.18s;
+    }
+    .lang-btn.active { background: var(--terracotta); color: #FDFBF7; }
+
+    main {
+      max-width: 940px; margin: 36px auto 72px; padding: 0 20px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 38px;
+      box-shadow: 0 14px 36px rgba(42, 31, 22, 0.06);
+    }
+    .doc-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(32px, 4.5vw, 42px); font-weight: 700; line-height: 1.08; color: var(--ink); margin-bottom: 14px; }
+    .meta {
+      font-size: 14px; color: var(--ink-2);
+      padding: 15px 18px; border-radius: 14px;
+      background: var(--linen); border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-family: var(--font-serif); font-variant-numeric: lining-nums;
+      font-size: 25px; font-weight: 700; color: var(--ink);
+      margin: 26px 0 8px; padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    p, li { color: var(--ink-2); font-size: 15.5px; margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    li strong { color: var(--ink); }
+    a { color: var(--terracotta); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+    a:hover { color: var(--terracotta-dark); }
+
+    .support-box {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--terracotta-soft);
+      border: 1px solid rgba(184, 90, 58, 0.28);
+      border-radius: 16px; padding: 20px 22px; margin-top: 22px;
+    }
+    .support-box svg { color: var(--terracotta); flex-shrink: 0; margin-top: 2px; }
+    .support-box p { margin: 0; color: var(--ink); font-size: 15px; }
+
+    footer {
+      max-width: 940px; margin: 0 auto 48px; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 13.5px; color: var(--ink-3);
+    }
+    footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--terracotta); }
+
+    [data-view="ru"] #terms-en { display: none; }
+    [data-view="en"] #terms-ru { display: none; }
+
+    @media (max-width: 640px) {
+      .doc-card { padding: 26px 20px; border-radius: 18px; }
+      .nav { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body data-view="both">
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.svg" alt="YarnCraft">
+        <span class="brand-name serif">YarnCraft</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Home / Главная</span>
+        </a>
+        <a class="nav-link" href="privacy.html">Privacy / Конфиденциальность</a>
+        <div class="lang-switch" role="group" aria-label="Language filter">
+          <button class="lang-btn active" id="btn-both" type="button" onclick="setView('both')">EN + RU</button>
+          <button class="lang-btn" id="btn-ru" type="button" onclick="setView('ru')">RU</button>
+          <button class="lang-btn" id="btn-en" type="button" onclick="setView('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- RUSSIAN TERMS -->
+    <article class="doc-card" id="terms-ru" lang="ru">
+      <span class="doc-kicker">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Условия использования и поддержка · Русский
+      </span>
+      <h1 class="serif">Условия использования и поддержка</h1>
+      <div class="meta">
+        <strong>Приложение:</strong> YarnCraft: Схема по фото (<code>com.yarncraft.app</code>) &middot; <strong>Разработчик:</strong> Soyka.dev &middot; <strong>Обновлено:</strong> 6 декабря 2026 г.
+      </div>
+
+      <h2>1. Использование схем и расчётов</h2>
+      <p>Все схемы, расчёты реглана, круглой кокетки, цветных узоров 4:5 и рядов амигуруми создаются в YarnCraft локально на вашем устройстве математическим движком <code>KnitGraph</code> на основе ваших собственных мерок и плотности образца. Вы можете свободно использовать созданные вами схемы для личного вязания и ручной работы в мастерской.</p>
+      <p>Перед набором петель для крупного плечевого изделия рекомендуем связать, постирать и измерить образец 10&times;10 см (учитывая коэффициент ВТО для мериноса, вискозы или хлопка), чтобы получить максимально точную посадку.</p>
+
+      <h2>2. Бесплатная модель использования</h2>
+      <p>YarnCraft распространяется бесплатно: в приложении нет обязательных подписок и нет баннерной рекламы на экране Zen Workbench во время вязания. Все трекеры рядов, калькуляторы пряжи, камера-плотность и локальный JSON-бэкап открыты свободно. Когда бесплатные генерации схем заканчиваются, вы можете добровольно посмотреть короткую вознаграждаемую рекламу — это помогает нам развивать и поддерживать YarnCraft бесплатно для сообщества.</p>
+
+      <h2>3. Ваши файлы и авторские права</h2>
+      <p>Загружая в приложение собственные фотографии, рисунки или PDF-описания из журналов для личного интерактивного отслеживания, вы подтверждаете, что используете их в рамках применимого законодательства об авторском праве и исключительно для личных целей. Сохранённые локальные JSON-бэкапы и PDF/SVG-файлы хранятся только на вашем устройстве — рекомендуем периодически сохранять резервную копию перед сменой телефона.</p>
+
+      <h2>4. Ответственность и доступность</h2>
+      <p>Приложение предоставляется «как есть» (<em>as is</em>). Soyka.dev регулярно выпускает обновления, улучшая точность расчётов и поддержку устройств Android, но не несёт ответственности за расход пряжи или индивидуальные особенности натяжения нити при ручном вязании.</p>
+
+      <div class="support-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <p><strong>Служба поддержки YarnCraft (RU / EN):</strong> нужна помощь с расчётом реглана, импортом PDF, камерой-плотностью или хотите предложить новую конструкцию? Напишите нам напрямую на <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>.</p>
+      </div>
+    </article>
+
+    <!-- ENGLISH TERMS -->
+    <article class="doc-card" id="terms-en" lang="en">
+      <span class="doc-kicker">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Terms of Use &amp; Support · English
+      </span>
+      <h1 class="serif">Terms of Use &amp; Support</h1>
+      <div class="meta">
+        <strong>Application:</strong> YarnCraft: Photo to Knit Chart (<code>com.yarncraft.app</code>) &middot; <strong>Developer:</strong> Soyka.dev &middot; <strong>Updated:</strong> December 6, 2026
+      </div>
+
+      <h2>1. Pattern &amp; Chart Usage</h2>
+      <p>Charts, compound raglan &amp; yoke calculations, 4:5 colorwork grids, and amigurumi round tables generated in YarnCraft are computed locally on your device by the deterministic <code>KnitGraph</code> engine from your own gauge and measurements. You may freely use the patterns you draft for personal knitting, crocheting, and handmade studio craft.</p>
+      <p>Before casting on a full garment, we recommend knitting, washing, and measuring a 10&times;10 cm gauge swatch (accounting for wet-blocking stretch or shrinkage in superwash merino, viscose, or cotton) for an exact tailored fit.</p>
+
+      <h2>2. Free Usage &amp; Voluntary Rewarded Ads</h2>
+      <p>YarnCraft is free to use with no recurring subscription and zero banner ads in Zen Workbench while you knit. Linked row counters, yarn calculators, camera gauge tools, and local JSON backups are always accessible. When your free pattern generations run out, watching an optional short rewarded video advertisement unlocks additional generations and helps us keep YarnCraft free for makers worldwide.</p>
+
+      <h2>3. User Content &amp; Local Backups</h2>
+      <p>When importing personal photos, artwork, or third-party PDF charts for interactive tracking, you are responsible for ensuring your use respects applicable copyright laws and remains for personal crafting use. Because all projects live locally on your phone, please use YarnCraft's built-in local JSON backup before switching or resetting your device.</p>
+
+      <h2>4. Disclaimer</h2>
+      <p>YarnCraft is provided on an "as is" basis. While Soyka.dev carefully verifies mathematical stitch convergence across every generator, individual hand tension, fiber elasticity, and blocking habits vary across makers.</p>
+
+      <div class="support-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <p><strong>YarnCraft Support (EN / RU):</strong> Need help with gauge calibration, compound raglan shaping, Japanese chart symbols, or want to request a new construction block? Write directly to <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Soyka.dev &middot; YarnCraft (<code>com.yarncraft.app</code>)</span>
+    <nav aria-label="Footer links">
+      <a href="index.html">Home / Главная</a>
+      <a href="privacy.html">Privacy Policy / Конфиденциальность</a>
+      <a href="app-ads.txt">app-ads.txt</a>
+      <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>
+    </nav>
+  </footer>
+
+  <script>
+    function setView(mode) {
+      document.body.setAttribute('data-view', mode);
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('btn-ru').classList.toggle('active', mode === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+    }
+    (function initView() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      if (q === 'en' || q === 'ru') setView(q);
+    })();
+  </script>
+</body>
+</html>
