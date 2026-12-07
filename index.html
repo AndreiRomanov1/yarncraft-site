@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YarnCraft — Фото → Реальная схема вязания 1:1 (Спицы и Крючок) · Soyka.dev</title>
-  <meta name="description" content="Превратите любое фото в реальную попетельную схему вязания спицами и крючком 1:1. 100% детерминированная математика KnitGraph без галлюцинаций ИИ, Zen Workbench без баннеров и без подписок.">
+  <title>YarnCraft — Вышивка крестом до А2, спицы и крючок из любого фото · Soyka.dev</title>
+  <meta name="description" content="Превратите любое фото в схему вышивки крестом до формата А2 (40×55 см) с Anti-Confetti, списком мотков DMC и Гамма и печатным A4 PDF — плюс спицы, крючок, реглан и амигуруми. 100% офлайн, 6 языков, без подписок.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="YarnCraft — Photo → Exact Knit &amp; Crochet Pattern 1:1">
-  <meta property="og:description" content="5 mathematical Photo-to-Pattern modes, 4:5 live V-stitch colorwork, compound raglan with short rows, 3D amigurumi &amp; zero-banner Zen Workbench. Free on Android.">
+  <meta property="og:title" content="YarnCraft — Photo → Cross-Stitch Charts up to A2, Knit &amp; Crochet">
+  <meta property="og:description" content="Convert any photo into A2 cross-stitch charts with Rust Anti-Confetti, real DMC &amp; Gamma skein lists, tap-to-mark ✓ stitch tracker, multi-page A4 Print PDFs, plus 4-in-1 knitting &amp; crochet. 100% offline, 6 languages, zero subscriptions.">
   <meta property="og:image" content="https://andreiromanov1.github.io/yarncraft-site/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="YarnCraft — Photo → Exact Knit &amp; Crochet Pattern 1:1">
+  <meta name="twitter:title" content="YarnCraft — Photo → Cross-Stitch Charts up to A2, Knit &amp; Crochet">
   <meta name="twitter:image" content="https://andreiromanov1.github.io/yarncraft-site/assets/og-banner.png">
   <meta name="theme-color" content="#F6F1E9">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -579,10 +579,110 @@
       background: rgba(255,255,255,0.07); padding: 2px 7px; border-radius: 6px; color: var(--night-ink);
     }
 
+    /* Play Store Visual Showcase & Lightbox */
+    .showcase-section { padding: 54px 0 32px; }
+    .feature-banner-wrap {
+      margin-bottom: 34px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+    }
+    .feature-banner-wrap img {
+      display: block; width: 100%; height: auto;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--terracotta-border);
+    }
+    .screen-img-wrap {
+      background: var(--linen-deep);
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .screen-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .screen-cap {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .screen-cap strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .screen-cap span {
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(21, 18, 16, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: min(520px, 92vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-inner img {
+      max-height: 84vh;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 28px 72px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .lightbox-close {
+      position: absolute; top: -14px; right: -14px;
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: #231E1A; color: #FDFBF7;
+      font-size: 22px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-close:hover { background: var(--terracotta); }
+
     /* Responsive */
     @media (max-width: 1020px) {
       .hero-grid, .zen-grid, .atelier-grid, .free-card { grid-template-columns: 1fr; }
       .modes-grid { grid-template-columns: repeat(2, 1fr); }
+      .screens-grid { grid-template-columns: repeat(2, 1fr); }
       .mode-card, .mode-card.wide { grid-column: span 1; }
       .trust-grid { grid-template-columns: 1fr; }
       .float-chip { display: none; }
@@ -591,6 +691,7 @@
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .modes-grid { grid-template-columns: 1fr; }
+      .screens-grid { grid-template-columns: 1fr; }
       .zen-features { grid-template-columns: 1fr; }
       .free-card { padding: 28px 22px; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -613,6 +714,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#screens">
+          <span class="i18n-ru">Скриншоты</span>
+          <span class="i18n-en">Screenshots</span>
+        </a>
         <a href="#modes">
           <span class="i18n-ru">Фото → Схема</span>
           <span class="i18n-en">Photo → Pattern</span>
@@ -644,35 +749,35 @@
         <div>
           <div class="eyebrow">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 9.5L12 15.5L15.5 9.5"/></svg>
-            <span class="i18n-ru">Soyka.dev · Android · Спицы и Крючок</span>
-            <span class="i18n-en">Soyka.dev · Android · Knit &amp; Crochet</span>
+            <span class="i18n-ru">Soyka.dev · Android · Вышивка А2, Спицы и Крючок</span>
+            <span class="i18n-en">Soyka.dev · Android · Cross-Stitch A2, Knit &amp; Crochet</span>
           </div>
 
           <h1 class="serif">
-            <span class="i18n-ru">Фото <svg class="hero-arrow" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h28M23 5l8 7-8 7"/></svg> Реальная <span class="accent">схема вязания 1:1</span></span>
-            <span class="i18n-en">Photo <svg class="hero-arrow" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h28M23 5l8 7-8 7"/></svg> Exact <span class="accent">Knit &amp; Crochet 1:1</span></span>
+            <span class="i18n-ru">Фото <svg class="hero-arrow" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h28M23 5l8 7-8 7"/></svg> <span class="accent">Вышивка А2, спицы и крючок 1:1</span></span>
+            <span class="i18n-en">Photo <svg class="hero-arrow" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h28M23 5l8 7-8 7"/></svg> <span class="accent">Cross-Stitch A2, Knit &amp; Crochet 1:1</span></span>
           </h1>
 
           <p class="lead">
-            <span class="i18n-ru"><strong>100% детерминированная математика KnitGraph, 0% галлюцинаций ИИ.</strong> Снимите реальную геометрию, пропорции и цвета с фото одежды, рисунка, игрушки или образца — и получите точную попетельную схему для спиц или крючка под вашу плотность.</span>
-            <span class="i18n-en"><strong>100% deterministic KnitGraph math, 0% AI hallucinations.</strong> Extract real silhouette geometry, proportions, and yarn colors from any garment, artwork, toy, or swatch photo — and get exact stitch-verified knitting or crochet patterns matched to your own gauge.</span>
+            <span class="i18n-ru"><strong>Детерминированный Rust-движок + KnitGraph, 0% галлюцинаций ИИ.</strong> Превратите любое фото в чёткую схему вышивки крестом до формата <strong>А2 (40&times;55 см)</strong> с очисткой <strong>Anti-Confetti</strong>, списком мотков <strong>DMC и Гамма</strong> и печатным A4 PDF — плюс полный конструктор для спиц и крючка.</span>
+            <span class="i18n-en"><strong>Deterministic Rust + KnitGraph math, 0% AI hallucinations.</strong> Turn any photo into crisp cross-stitch charts up to <strong>A2 (40&times;55 cm)</strong> with Rust <strong>Anti-Confetti</strong>, authentic <strong>DMC &amp; Gamma</strong> skein lists, and multi-page A4 Print PDFs — plus full knitting &amp; crochet pattern math.</span>
           </p>
 
           <div class="hero-pills">
             <span class="pill">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="i18n-ru">100% сходимость KnitGraph</span>
-              <span class="i18n-en">100% KnitGraph Convergence</span>
+              <span class="i18n-ru">Вышивка А2 · DMC и Гамма</span>
+              <span class="i18n-en">Cross-Stitch A2 · DMC &amp; Gamma</span>
             </span>
             <span class="pill">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M5 5l14 14"/><circle cx="5" cy="5" r="2" fill="currentColor"/></svg>
-              <span class="i18n-ru">Спицы + Крючок</span>
-              <span class="i18n-en">Knitting + Crochet</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span class="i18n-ru">6 языков · 100% офлайн</span>
+              <span class="i18n-en">6 Languages · 100% Offline</span>
             </span>
             <span class="pill sage">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span class="i18n-ru">0 баннеров при вязании</span>
-              <span class="i18n-en">Zero Banners While Knitting</span>
+              <span class="i18n-ru">0 подписок · 0 баннеров</span>
+              <span class="i18n-en">Zero Subscriptions · Zero Banners</span>
             </span>
           </div>
 
@@ -693,9 +798,9 @@
               </span>
             </a>
 
-            <a class="btn btn-ghost" href="#modes">
-              <span class="i18n-ru">5 режимов по фото</span>
-              <span class="i18n-en">5 Photo Modes</span>
+            <a class="btn btn-ghost" href="#screens">
+              <span class="i18n-ru">Смотреть скриншоты</span>
+              <span class="i18n-en">View Screenshots</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </a>
           </div>
@@ -858,12 +963,12 @@
           </div>
           <div>
             <h3>
-              <span class="i18n-ru">Математика KnitGraph, не «фантазии ИИ»</span>
-              <span class="i18n-en">KnitGraph Math, Zero AI Guesswork</span>
+              <span class="i18n-ru">Движок Rust + KnitGraph, без «фантазий ИИ»</span>
+              <span class="i18n-en">Rust + KnitGraph Math, Zero AI Guesswork</span>
             </h3>
             <p>
-              <span class="i18n-ru">В отличие от чат-ботов, выдумывающих невозможные ряды, YarnCraft снимает реальный контур с фото и проверяет сходимость каждой петли математически.</span>
-              <span class="i18n-en">Unlike LLM generators that invent impossible stitches, YarnCraft captures real geometry from your photo and verifies every single stitch mathematically.</span>
+              <span class="i18n-ru">Офлайн-алгоритмы CIELAB и многопроходный Rust Anti-Confetti превращают фото в реальную схему до формата А2 с точными цветами DMC и Гамма.</span>
+              <span class="i18n-en">On-device CIELAB quantization and multi-pass Rust Anti-Confetti turn any photo into exact charts up to A2 with authentic DMC &amp; Gamma threads.</span>
             </p>
           </div>
         </div>
@@ -874,12 +979,12 @@
           </div>
           <div>
             <h3>
-              <span class="i18n-ru">100% на устройстве и JSON-бэкап</span>
-              <span class="i18n-en">100% On-Device &amp; Local JSON Backup</span>
+              <span class="i18n-ru">100% на устройстве и бэкап .yarncraft</span>
+              <span class="i18n-en">100% On-Device &amp; .yarncraft Backup</span>
             </h3>
             <p>
-              <span class="i18n-ru">Ваши фотографии никогда не отправляются на серверы. Проекты, счётчики и образцы хранятся локально с бесплатным экспортом в JSON навсегда.</span>
-              <span class="i18n-en">Your photos are never uploaded to external servers. Projects, counters, and gauges live on your device with free portable JSON backups forever.</span>
+              <span class="i18n-ru">Ваши фотографии никогда не отправляются в облако. Сохраняйте один проект или сразу все в файл <code>.yarncraft</code> в 1 нажатие и переносите на любой Android.</span>
+              <span class="i18n-en">Your photos never leave your phone. Export one project or all projects into a portable <code>.yarncraft</code> backup in 1 tap and restore anywhere.</span>
             </p>
           </div>
         </div>
@@ -890,14 +995,108 @@
           </div>
           <div>
             <h3>
-              <span class="i18n-ru">Спокойный скандинавский UX (35–65+)</span>
-              <span class="i18n-en">Calm Nordic Atelier UX</span>
+              <span class="i18n-ru">Комфорт глаз и 6 языков интерфейса</span>
+              <span class="i18n-en">Eye Comfort &amp; 6 Full Languages</span>
             </h3>
             <p>
-              <span class="i18n-ru">Тёплый антимигреневый «Лён» и мягкая «Ночь OLED», крупный шрифт, защита от случайных нажатий и 0 баннеров во время вязания.</span>
-              <span class="i18n-en">Anti-glare Warm Linen and Soft Night OLED themes, large typography, accidental-tap protection, and zero banner ads while you knit.</span>
+              <span class="i18n-ru">Тёплый «Лён» и мягкая «Ночь OLED», лупа 4&times;, блокировка от случайных нажатий, 0 баннеров в работе и 100% перевод (RU, EN, DE, FR, ES, PT).</span>
+              <span class="i18n-en">Warm Linen &amp; Soft Night OLED, 4&times; loupe, accidental-tap lock, zero work banners, and 100% localized UI &amp; PDFs in EN, RU, DE, FR, ES, and PT.</span>
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play Store Visual Showcase Section -->
+    <section class="showcase-section" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span class="i18n-ru">Реальные экраны приложения · Google Play &amp; RuStore</span>
+            <span class="i18n-en">Real App Screenshots · Google Play &amp; RuStore</span>
+          </div>
+          <h2 class="serif">
+            <span class="i18n-ru">От фото до готовой вышивки и свитера — всё в одном экране</span>
+            <span class="i18n-en">From Photo to Framed Cross-Stitch &amp; Sweater — All in One App</span>
+          </h2>
+          <p>
+            <span class="i18n-ru">Посмотрите живые экраны YarnCraft: конвертация фото до формата А2, подсветка одного цвета и отметка крестиков &check;, точный список мотков DMC/Гамма и многостраничный A4 PDF для печати. Нажмите на любую карточку, чтобы увеличить.</span>
+            <span class="i18n-en">Explore live YarnCraft screens: photo conversion up to A2, single-color highlight &amp; tap-to-mark &check; stitches, authentic DMC &amp; Gamma skein checklists, and multi-page A4 Print PDFs. Click any card to inspect full size.</span>
+          </p>
+        </div>
+
+        <div class="feature-banner-wrap">
+          <img class="i18n-ru" src="assets/feature_ru.png" alt="YarnCraft — Вышивка крестом до А2, спицы и крючок из любого фото" loading="lazy">
+          <img class="i18n-en" src="assets/feature_en.png" alt="YarnCraft — Any Photo to Stitch Charts up to A2, DMC &amp; Gamma, A4 Print PDF" loading="lazy">
+        </div>
+
+        <div class="screens-grid">
+          <article class="screen-card" onclick="openLightbox('phone_01')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_01_ru.jpg" alt="Любое фото в схему вышивки до формата А2 с Anti-Confetti" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_01_en.jpg" alt="Any Photo to Cross-Stitch up to A2 with Rust Anti-Confetti" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">1. Фото &rarr; Вышивка до А2 + Anti-Confetti</span><span class="i18n-en">1. Photo &rarr; Cross-Stitch A2 + Anti-Confetti</span></strong>
+              <span><span class="i18n-ru">Чёткие схемы до 40&times;55 см на Aida 11–18 без «грязных» одиночных крестиков.</span><span class="i18n-en">Crisp patterns up to 40&times;55 cm on Aida 11–18 with zero messy confetti stitches.</span></span>
+            </div>
+          </article>
+
+          <article class="screen-card" onclick="openLightbox('phone_02')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_02_ru.jpg" alt="Подсветка 1 цвета, лупа 4x и отметка крестиков" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_02_en.jpg" alt="Single-Color Highlight, 4x Loupe &amp; Tap-to-Mark Stitches" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">2. Подсветка 1 цвета + Отметка &check; + Лупа 4&times;</span><span class="i18n-en">2. Single-Color Focus + Tap-to-Mark &check; + 4&times;</span></strong>
+              <span><span class="i18n-ru">Вышивайте цвет за цветом, отмечайте готовые крестики тапом и блокируйте случайные нажатия.</span><span class="i18n-en">Focus one thread at a time, tap stitches to mark progress, and lock screen against stray taps.</span></span>
+            </div>
+          </article>
+
+          <article class="screen-card" onclick="openLightbox('phone_03')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_03_ru.jpg" alt="Список покупок DMC и Гамма с метражом и отрезом канвы" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_03_en.jpg" alt="Authentic DMC &amp; Gamma Skein Calculator &amp; Fabric Cut List" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">3. Мотки DMC и Гамма + Отрез канвы</span><span class="i18n-en">3. Exact DMC &amp; Gamma Skeins + Fabric Cut</span></strong>
+              <span><span class="i18n-ru">160 фирменных оттенков, точный расчёт мотков, метров и чек-лист прямо для похода в магазин.</span><span class="i18n-en">160 authentic shades, exact skein counts, meters, fabric margins, and an interactive store checklist.</span></span>
+            </div>
+          </article>
+
+          <article class="screen-card" onclick="openLightbox('phone_04')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_04_ru.jpg" alt="Многостраничный печатный A4 PDF со схемой 10x10 и ключом" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_04_en.jpg" alt="Multi-Page A4 Print PDF with 10x10 Tiled Charts &amp; Legend" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">4. Многостраничный A4 PDF для печати</span><span class="i18n-en">4. Multi-Page Print-Ready A4 PDFs</span></strong>
+              <span><span class="i18n-ru">Обложка, ключ символов DMC/Гамма и листы сетки 10&times;10 с нахлёстом 2 клетки на 6 языках.</span><span class="i18n-en">Cover preview, full symbol key, and 10&times;10 tiled pages with 2-stitch overlap in 6 languages.</span></span>
+            </div>
+          </article>
+
+          <article class="screen-card" onclick="openLightbox('phone_05')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_05_ru.jpg" alt="4 в 1: Вышивка, Спицы, Крючок и математика выкроек" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_05_en.jpg" alt="4-in-1 Studio: Cross-Stitch, Knitting, Crochet &amp; Raglan Math" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">5. 4 в 1: Реглан, Кокетка, Амигуруми, Yarn+</span><span class="i18n-en">5. 4-in-1: Raglan, Round Yoke, Amigurumi &amp; Yarn+</span></strong>
+              <span><span class="i18n-ru">Свитер реглан с ростком, носки, шапки, 3D игрушки крючком, Yarn Chicken и переводчик US&harr;UK.</span><span class="i18n-en">Top-down raglan with short rows, socks, hats, 3D amigurumi, Yarn Chicken, and US&harr;UK translator.</span></span>
+            </div>
+          </article>
+
+          <article class="screen-card" onclick="openLightbox('phone_06')">
+            <div class="screen-img-wrap">
+              <img class="i18n-ru" src="assets/screens/phone_06_ru.jpg" alt="100% офлайн, бэкап .yarncraft, 6 языков, без подписок" loading="lazy">
+              <img class="i18n-en" src="assets/screens/phone_06_en.jpg" alt="100% Offline, .yarncraft Backup, 6 Languages, Zero Subscriptions" loading="lazy">
+            </div>
+            <div class="screen-cap">
+              <strong><span class="i18n-ru">6. 100% офлайн · Бэкап · Без подписок</span><span class="i18n-en">6. 100% Offline · Backup · Zero Subscriptions</span></strong>
+              <span><span class="i18n-ru">Без аккаунтов и платных подписок. Мгновенный перенос проектов через <code>.yarncraft</code>.</span><span class="i18n-en">No accounts, no recurring paywalls. Transfer all projects safely in 1 tap with <code>.yarncraft</code>.</span></span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -963,11 +1162,11 @@
             </div>
           </article>
 
-          <!-- Mode 2: Artwork -> Colorwork 4:5 + Live V-Stitches (Wide) -->
+          <!-- Mode 2: Artwork -> Cross-Stitch A2 & Colorwork 4:5 -->
           <article class="mode-card wide">
             <div class="mode-top">
-              <span class="mode-num">02 / PHOTO &rarr; COLORWORK 4:5</span>
-              <span class="mode-tag">60 FPS V-Stitches</span>
+              <span class="mode-num">02 / CROSS-STITCH A2 &amp; COLORWORK 4:5</span>
+              <span class="mode-tag">Rust Anti-Confetti</span>
             </div>
             <div class="mode-art">
               <svg viewBox="0 0 340 128" fill="none" aria-hidden="true">
@@ -978,7 +1177,7 @@
                 <circle cx="65" cy="64" r="9" fill="#BD7D26"/>
                 <!-- Middle arrow -->
                 <path d="M130 64h44M166 56l9 8-9 8" stroke="#B85A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="152" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#4A6B52">4:5 LAB</text>
+                <text x="152" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#4A6B52">A2 · DMC</text>
                 <!-- Right: 4:5 Live V-stitch knitted panel -->
                 <rect x="188" y="14" width="138" height="100" rx="12" fill="#FDFBF7" stroke="#B85A3A" stroke-opacity="0.45" stroke-width="1.5"/>
                 <g stroke-width="2.6" stroke-linecap="round">
@@ -1014,17 +1213,18 @@
               </svg>
             </div>
             <h3>
-              <span class="i18n-ru">Фото рисунка &rarr; Цветная схема 4:5 и живые V-петли</span>
-              <span class="i18n-en">Artwork &rarr; 4:5 Colorwork + Live V-Stitches</span>
+              <span class="i18n-ru">Фото &rarr; Вышивка до А2 и Жаккард 4:5</span>
+              <span class="i18n-en">Photo &rarr; Cross-Stitch A2 &amp; 4:5 Colorwork</span>
             </h3>
             <p>
-              <span class="i18n-ru">Компенсация неквадратной петли (круги не вытягиваются в овал), квантование CIELAB на 2–12 цветов, B&amp;W-проверка контраста, очистка «конфетти», лимитер протяжек &le; 5 (Auto-Trap) и мгновенное превью «Сетка &harr; Вязаное полотно».</span>
-              <span class="i18n-en">True 4:5 knit stitch ratio (circles stay round), perceptual CIELAB palette (2–12 yarns), B&amp;W Value Contrast warning, confetti cleanup, Auto-Trap float limiter (&le; 5 sts), plus instant Grid &harr; Live V-Stitch fabric preview.</span>
+              <span class="i18n-ru">Схемы вышивки крестом до формата А2 (40&times;55 см на Aida 11–18) с многопроходной Rust-очисткой <strong>Anti-Confetti</strong>, подбором 160 цветов <strong>DMC и Гамма</strong> и печатным A4 PDF — плюс жаккард 4:5, Auto-Trap &le; 5 и живые V-петли.</span>
+              <span class="i18n-en">Cross-stitch charts up to A2 (40&times;55 cm on Aida 11–18) with multi-pass Rust <strong>Anti-Confetti</strong>, authentic 160-shade <strong>DMC &amp; Gamma</strong> matching, and multi-page A4 Print PDFs — plus 4:5 knit colorwork, Auto-Trap &le; 5, and Live V-Stitches.</span>
             </p>
             <div class="mode-specs">
-              <span class="spec-chip">Fair Isle / Intarsia / C2C</span>
-              <span class="spec-chip">Auto-Trap &le; 5</span>
-              <span class="spec-chip">B&amp;W Contrast</span>
+              <span class="spec-chip">A2 Cross-Stitch</span>
+              <span class="spec-chip">DMC &amp; Gamma</span>
+              <span class="spec-chip">Anti-Confetti &check;</span>
+              <span class="spec-chip">A4 Print PDF</span>
             </div>
           </article>
 
@@ -1152,10 +1352,10 @@
               <span class="i18n-ru">Контур 2 · Бесплатно навсегда · 0 баннеров</span>
               <span class="i18n-en">Contour 2 · Free Forever · Zero Banners</span>
             </div>
-            <h2 class="serif">Zen Workbench — <span style="color:#E59170;"><span class="i18n-ru">вязание без помех</span><span class="i18n-en">distraction-free knitting</span></span></h2>
+            <h2 class="serif">Zen Workbench — <span style="color:#E59170;"><span class="i18n-ru">вышивка и вязание без помех</span><span class="i18n-en">distraction-free stitching &amp; knitting</span></span></h2>
             <p>
-              <span class="i18n-ru">Когда руки заняты спицами или крючком, экран должен оставаться спокойным. Никаких всплывающих окон и нижних баннеров — только связанные счётчики, точные алерты и управление без рук.</span>
-              <span class="i18n-en">When your hands hold yarn and needles, your screen stays calm. Zero popups and zero bottom banners — just linked row counters, timely alerts, and effortless hands-free controls.</span>
+              <span class="i18n-ru">Когда руки заняты иголкой, спицами или крючком, экран остаётся спокойным. Никаких баннеров — только подсветка одного цвета, отметка крестиков &check;, лупа 4&times;, связанные счётчики и блокировка от случайных касаний.</span>
+              <span class="i18n-en">When your hands hold a needle, yarn, or hook, your screen stays calm. Zero banners — just single-color highlight, tap-to-mark &check; stitches, 4&times; zoom loupe, linked row counters, and accidental-tap lock.</span>
             </p>
           </div>
 
@@ -1163,21 +1363,21 @@
             <div class="zen-feat">
               <div class="zen-feat-head">
                 <div class="zen-feat-ic">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
-                <h3><span class="i18n-ru">Связанные счётчики</span><span class="i18n-en">Linked Multi-Counters</span></h3>
+                <h3><span class="i18n-ru">Подсветка 1 цвета и отметка &check;</span><span class="i18n-en">1-Color Focus &amp; Tap-to-Mark &check;</span></h3>
               </div>
-              <p><span class="i18n-ru">Один тап обновляет основной ряд, раппорт косы и прибавки реглана с крупным алертом в нужный ряд.</span><span class="i18n-en">One tap advances master row, cable repeat, and raglan increases with clear row-specific alerts.</span></p>
+              <p><span class="i18n-ru">Выделите один оттенок DMC/Гамма, отмечайте готовые крестики тапом с автосохранением и живым прогрессом в процентах.</span><span class="i18n-en">Highlight one DMC/Gamma shade at a time and tap stitches to mark progress with automatic saving and live % tracking.</span></p>
             </div>
 
             <div class="zen-feat">
               <div class="zen-feat-head">
                 <div class="zen-feat-ic sage">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
                 </div>
-                <h3><span class="i18n-ru">СТОП-алерт смены спиц</span><span class="i18n-en">Needle-Change STOP Alert</span></h3>
+                <h3><span class="i18n-ru">Лупа 4&times;, стрелки и блок экрана</span><span class="i18n-en">4&times; Loupe, Pan Arrows &amp; Lock</span></h3>
               </div>
-              <p><span class="i18n-ru">Полноэкранное напоминание после резинки — вы больше не свяжете половину свитера на тонких спицах.</span><span class="i18n-en">Full-screen reminder right after ribbing so you never knit half a sweater on the wrong needle size.</span></p>
+              <p><span class="i18n-ru">Удобная 4&times; лупа со стрелками прокрутки, режим «Не гасить экран» и замок от случайных нажатий ладонью.</span><span class="i18n-en">Crisp 4&times; magnifier with pan arrows, Keep Screen Awake toggle, and 1-tap lock against accidental palm touches.</span></p>
             </div>
 
             <div class="zen-feat">
@@ -1185,19 +1385,19 @@
                 <div class="zen-feat-ic">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>
                 </div>
-                <h3>Frog Back <span class="i18n-ru">(Откат роспуска)</span><span class="i18n-en">(Undo Ripping)</span></h3>
+                <h3><span class="i18n-ru">Счётчики, СТОП-алерт и Frog Back</span><span class="i18n-en">Linked Counters &amp; Frog Back</span></h3>
               </div>
-              <p><span class="i18n-ru">Распустили 5 рядов? Один клик синхронно откатит основной счётчик, раппорты и убавки на N рядов назад.</span><span class="i18n-en">Frogged 5 rows? Roll back master row, repeats, and shaping counters synchronously in one tap.</span></p>
+              <p><span class="i18n-ru">Связанные счётчики рядов, раппортов и прибавок, СТОП-напоминание смены спиц и синхронный откат при роспуске.</span><span class="i18n-en">Linked row, cable &amp; raglan counters, needle-change STOP alert, and 1-tap Frog Back rollback if you rip rows.</span></p>
             </div>
 
             <div class="zen-feat">
               <div class="zen-feat-head">
                 <div class="zen-feat-ic sage">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M18 8h2M18 12h2M10 17h4"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
-                <h3>Hands-Free &amp; JSON</h3>
+                <h3><span class="i18n-ru">Бэкап .yarncraft и A4 PDF</span><span class="i18n-en">.yarncraft Backup &amp; A4 PDF</span></h3>
               </div>
-              <p><span class="i18n-ru">Кнопки громкости, Bluetooth-кликер, датчик приближения, «Зеркало 2-го рукава» и локальный JSON-бэкап навсегда.</span><span class="i18n-en">Volume buttons, Bluetooth clicker, proximity sensor, 2nd-sleeve mirror, and permanent local JSON backup.</span></p>
+              <p><span class="i18n-ru">Многостраничная печатная схема A4 10&times;10 с ключом DMC/Гамма, управление кнопками громкости и перенос проектов в 1 клик.</span><span class="i18n-en">Print-ready multi-page A4 10&times;10 chart PDFs with DMC/Gamma legend, volume-key control, and 1-tap backup restore.</span></p>
             </div>
           </div>
         </div>
@@ -1352,6 +1552,13 @@
 
             <ul class="atelier-list">
               <li>
+                <span class="bullet-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+                <div>
+                  <strong><span class="i18n-ru">Калькулятор мулине DMC и Гамма (160 оттенков)</span><span class="i18n-en">DMC &amp; Gamma Floss Calculator (160 Shades)</span></strong>
+                  <span><span class="i18n-ru">Точные номера мотков (8 м), расход в метрах, отрез канвы Aida с припусками и удобный чек-лист покупок для магазина.</span><span class="i18n-en">Exact authentic skein numbers (8 m), meter estimates, Aida fabric cut margins, and an interactive store shopping checklist.</span></span>
+                </div>
+              </li>
+              <li>
                 <span class="bullet-ic sage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zM17 14l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg></span>
                 <div>
                   <strong>Yarn Chicken <span class="i18n-ru">(Хватит ли остатка клубка?)</span><span class="i18n-en">(Will Your Yarn Last?)</span></strong>
@@ -1376,7 +1583,7 @@
                 <span class="bullet-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg></span>
                 <div>
                   <strong><span class="i18n-ru">Таймер работы и калькулятор стоимости</span><span class="i18n-en">Craft Timer &amp; Pricing Calculator</span></strong>
-                  <span><span class="i18n-ru">Учёт времени над проектом, стоимости пряжи и справедливой цены изделия для мастеров, вяжущих на заказ.</span><span class="i18n-en">Track active knitting hours, yarn cost, and fair handmade pricing for commission makers and craft shops.</span></span>
+                  <span><span class="i18n-ru">Учёт времени над проектом, стоимости пряжи и справедливой цены изделия для мастеров, вяжущих на заказ.</span><span class="i18n-en">Track active crafting hours, yarn cost, and fair handmade pricing for commission makers and craft shops.</span></span>
                 </div>
               </li>
             </ul>
@@ -1397,13 +1604,13 @@
             </div>
 
             <h2 class="serif">
-              <span class="i18n-ru">Никаких подписок за $108/год. Никаких баннеров при вязании.</span>
-              <span class="i18n-en">No $108/year Subscriptions. Zero Banners While Knitting.</span>
+              <span class="i18n-ru">Никаких подписок за $108/год. Никаких баннеров в работе.</span>
+              <span class="i18n-en">No $108/year Subscriptions. Zero Banners While Crafting.</span>
             </h2>
 
             <p class="free-pledge">
-              <span class="i18n-ru"><strong>Бесплатное приложение без подписок за $108/год и без баннеров при вязании.</strong> Все инструменты трекера Zen Workbench, калькуляторы пряжи, камера-плотность и локальный JSON-бэкап открыты свободно. Когда бесплатные генерации схем заканчиваются, просмотр короткой рекламы по желанию помогает нам развивать YarnCraft бесплатно для вас.</span>
-              <span class="i18n-en"><strong>Completely free to use — no $108/year subscription and zero banner ads while knitting.</strong> Zen Workbench counters, yarn calculators, camera gauge tools, and local JSON backups are always open. When free pattern generations run out, watching an optional short rewarded ad helps us keep YarnCraft free for you.</span>
+              <span class="i18n-ru"><strong>Бесплатное приложение без подписок за $108/год и без баннеров при вышивке и вязании.</strong> Подсветка цвета, отметка крестиков &check;, лупа 4&times;, счётчики Zen Workbench, список мотков DMC/Гамма, печатный A4 PDF и бэкап <code>.yarncraft</code> открыты свободно. Когда бесплатные генерации схем заканчиваются, просмотр короткой рекламы по желанию в меню баланса помогает нам развивать YarnCraft бесплатно для вас.</span>
+              <span class="i18n-en"><strong>Completely free to use — no $108/year subscription and zero banner ads while stitching or knitting.</strong> Single-color highlight, tap-to-mark &check; stitches, 4&times; loupe, Zen Workbench counters, DMC/Gamma shopping lists, A4 Print PDFs, and <code>.yarncraft</code> backups are always open. When free pattern generations run out, watching an optional short ad in the balance menu helps us keep YarnCraft free for you.</span>
             </p>
 
             <div class="cta-row">
@@ -1433,8 +1640,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 4l16 16"/></svg>
               </div>
               <div>
-                <strong><span class="i18n-ru">0 баннеров на экране вязания</span><span class="i18n-en">Zero Banners While Knitting</span></strong>
-                <span><span class="i18n-ru">Чистое полотно Zen Workbench — ничто не перекрывает схему и ряды.</span><span class="i18n-en">Uncluttered Zen Workbench — nothing obscures your chart or row counter.</span></span>
+                <strong><span class="i18n-ru">0 баннеров на рабочем столе</span><span class="i18n-en">Zero Banners on Workbench</span></strong>
+                <span><span class="i18n-ru">Чистое полотно Zen Workbench — ничто не перекрывает схему, лупу и крестики.</span><span class="i18n-en">Uncluttered Zen Workbench — nothing obscures your chart, loupe, or stitch progress.</span></span>
               </div>
             </div>
 
@@ -1443,8 +1650,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </div>
               <div>
-                <strong><span class="i18n-ru">Добровольная реклама по желанию</span><span class="i18n-en">Optional Voluntary Rewarded Ads</span></strong>
-                <span><span class="i18n-ru">Только когда свободны руки и нужны дополнительные генерации.</span><span class="i18n-en">Only when your hands are free and you want extra pattern generations.</span></span>
+                <strong><span class="i18n-ru">Добровольная реклама по желанию</span><span class="i18n-en">Optional Voluntary Balance Ads</span></strong>
+                <span><span class="i18n-ru">Только по кнопке в меню баланса, когда свободны руки и нужны новые схемы.</span><span class="i18n-en">Only by tapping the balance menu when your hands are free and you want extra charts.</span></span>
               </div>
             </div>
           </div>
@@ -1463,8 +1670,8 @@
             <span>YarnCraft</span>
           </a>
           <p class="footer-desc">
-            <span class="i18n-ru">Математическая студия вязания спицами и крючком от независимого разработчика Soyka.dev. Точные схемы 1:1 с любого фото, без галлюцинаций ИИ и подписок.</span>
-            <span class="i18n-en">Deterministic knitting &amp; crochet pattern studio by independent developer Soyka.dev. Exact 1:1 charts from any photo — zero AI hallucinations, zero subscriptions.</span>
+            <span class="i18n-ru">Студия вышивки крестом до А2, спиц и крючка от независимого разработчика Soyka.dev. Точные схемы 1:1 с любого фото, списки DMC/Гамма, A4 PDF, 6 языков и 0 подписок.</span>
+            <span class="i18n-en">Cross-stitch up to A2, knitting &amp; crochet pattern studio by independent developer Soyka.dev. Exact 1:1 charts from any photo, DMC &amp; Gamma skeins, A4 PDFs, 6 languages, zero subscriptions.</span>
           </p>
         </div>
 
@@ -1473,6 +1680,7 @@
           <ul>
             <li><a href="https://play.google.com/store/apps/details?id=com.yarncraft.app" target="_blank" rel="noopener">Google Play (Android)</a></li>
             <li><a href="https://www.rustore.ru/catalog/app/com.yarncraft.app" target="_blank" rel="noopener">RuStore (Android)</a></li>
+            <li><a href="#screens"><span class="i18n-ru">Скриншоты приложения</span><span class="i18n-en">App Screenshots</span></a></li>
             <li><a href="#modes"><span class="i18n-ru">5 режимов «Фото → Схема»</span><span class="i18n-en">5 Photo-to-Pattern Modes</span></a></li>
             <li><a href="#workbench">Zen Workbench</a></li>
           </ul>
@@ -1500,19 +1708,45 @@
     </div>
   </footer>
 
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox" id="screen-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" type="button" aria-label="Close" onclick="closeLightbox()">&times;</button>
+      <img id="lightbox-img" src="" alt="YarnCraft Screenshot">
+    </div>
+  </div>
+
   <script>
-    /* Language Switcher (Default RU, instant toggle to EN) */
+    /* Language Switcher (Instant RU <-> EN toggle + auto-detect) */
     function setLang(lang) {
       document.body.setAttribute('data-lang', lang);
       document.documentElement.lang = lang;
       document.getElementById('lang-ru').classList.toggle('active', lang === 'ru');
       document.getElementById('lang-en').classList.toggle('active', lang === 'en');
       document.title = lang === 'ru'
-        ? 'YarnCraft — Фото → Реальная схема вязания 1:1 (Спицы и Крючок) · Soyka.dev'
-        : 'YarnCraft — Photo → Exact Knit & Crochet Pattern 1:1 · Soyka.dev';
+        ? 'YarnCraft — Вышивка крестом до А2, спицы и крючок из любого фото · Soyka.dev'
+        : 'YarnCraft — Photo → Cross-Stitch Charts up to A2, Knit & Crochet · Soyka.dev';
       try { localStorage.setItem('yc_site_lang', lang); } catch (e) {}
       renderZenState();
     }
+
+    /* Screenshot Lightbox */
+    function openLightbox(stem) {
+      var lang = document.body.getAttribute('data-lang') || 'ru';
+      var img = document.getElementById('lightbox-img');
+      var box = document.getElementById('screen-lightbox');
+      if (!img || !box) return;
+      img.src = 'assets/screens/' + stem + '_' + lang + '.jpg';
+      box.classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      var box = document.getElementById('screen-lightbox');
+      if (box) box.classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     /* Interactive Hero Phone Tabs */
     function showPhoneTab(tabId, btnEl) {
@@ -1634,8 +1868,19 @@
       var q = params.get('lang');
       if (q === 'en' || q === 'ru') {
         setLang(q);
+        return;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('yc_site_lang'); } catch (e) {}
+      if (saved === 'en' || saved === 'ru') {
+        setLang(saved);
+        return;
+      }
+      var navLang = (navigator.language || 'ru').toLowerCase();
+      if (navLang.indexOf('ru') === 0 || navLang.indexOf('uk') === 0 || navLang.indexOf('be') === 0 || navLang.indexOf('kk') === 0) {
+        setLang('ru');
       } else {
-        setLang('ru'); // Default RU per YarnCraft spec
+        setLang('en');
       }
     })();
   </script>
